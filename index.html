@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rumo a Chult · Guia do Jogador</title>
 <meta name="description" content="Guia sem spoilers para os jogadores da nossa campanha de D&D 5e em Chult: cenário, tom da aventura e criação de personagem.">
+<meta property="og:title" content="Rumo a Chult · Guia do Jogador">
+<meta property="og:description" content="Cenário, tom da aventura e criação de personagem, sem spoilers.">
+<meta property="og:image" content="https://lowalonso.github.io/rumo-a-chult/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -33,11 +36,11 @@ nav a{flex:none;text-decoration:none;color:var(--muted);font-weight:500;font-siz
 nav a:hover,nav a.on{color:var(--bg);background:var(--gold)}
 
 /* HERO */
-.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden;
-  background:radial-gradient(1200px 600px at 70% 10%,#f0a64a55,transparent 60%),
-             radial-gradient(900px 500px at 10% 0%,#3e8a6a55,transparent 60%),
-             linear-gradient(#24463a,#0c1712 85%)}
-.hero svg.jungle{position:absolute;inset:auto 0 0 0;width:100%;height:70%}
+.hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden;background:#0c1712}
+.hero .bgimg{position:absolute;inset:0;background:url(img/chult-cachoeira.webp) center 35%/cover no-repeat;transform:scale(1.06);animation:kb 28s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0c171230 0%,#0c171255 40%,#0c1712f2 92%),radial-gradient(800px 400px at 15% 80%,#0c1712cc,transparent 70%)}
+.hero .wrap,.hero .rain-toggle{z-index:2}
+@keyframes kb{to{transform:scale(1.14) translate(-1.5%,1%)}}
 .hero .wrap{position:relative;padding-bottom:9vh}
 .kicker{display:inline-block;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:4px 12px;border-radius:999px;margin-bottom:18px}
 .hero h1{font-size:clamp(2.6rem,7vw,5.4rem);margin:0;color:#fff;text-shadow:0 4px 30px #000a}
@@ -47,7 +50,7 @@ nav a:hover,nav a.on{color:var(--bg);background:var(--gold)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold2)}
 .rain-toggle{position:absolute;top:18px;right:18px;z-index:3;font-size:.85rem}
-canvas#rain{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1s}
+canvas#rain{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1s}
 canvas#rain.on{opacity:1}
 
 section{padding:80px 0;border-bottom:1px solid #ffffff0d}
@@ -124,6 +127,34 @@ label.q{display:block;font-weight:600;margin:14px 0 6px}
 .role{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
 .role .who{font-size:.82rem;color:var(--teal);margin-top:6px;min-height:1.2em}
 
+/* Figuras */
+figure{margin:0}
+.fig{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#000;cursor:zoom-in}
+.fig img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.fig:hover img{transform:scale(1.04)}
+.fig figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;background:linear-gradient(transparent,#000c);font-size:.88rem;color:#e9efe5}
+.banner{height:clamp(220px,38vw,420px);margin:26px 0}
+.banner figcaption{font-size:1rem}
+.banner figcaption b{font-family:Cinzel,serif;color:var(--gold2);font-size:1.25rem;display:block}
+.mapfig{aspect-ratio:3/4}
+.mapfig img{object-fit:cover;object-position:center 30%}
+.zoomhint{position:absolute;top:12px;right:12px;background:#000a;color:#fff;font-size:.78rem;padding:4px 10px;border-radius:999px}
+.regions{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.regions button{background:var(--card2);color:var(--ink);border:1px solid var(--line);padding:6px 12px;border-radius:999px;cursor:pointer;font:500 .88rem Inter}
+.regions button.on{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+.split{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:stretch;margin-top:22px}
+@media(max-width:800px){.split{grid-template-columns:1fr}}
+.portimg{height:100%;min-height:300px}
+.detail .dimg{float:right;width:150px;margin:0 0 10px 16px;border-radius:12px;border:1px solid var(--line);background:#fff}
+.card.feature{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+.card.feature img{width:120px;border-radius:12px;background:#fff}
+/* Lightbox */
+#lb{position:fixed;inset:0;z-index:100;background:#000e;display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:88vh;border-radius:8px;box-shadow:0 20px 60px #000}
+#lb .cap{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#ddd;font-size:.9rem}
+#lb.big{overflow:auto;align-items:flex-start;justify-content:flex-start}
+#lb.big img{max-width:none;max-height:none}
 footer{padding:40px 0 60px;color:var(--muted);font-size:.88rem;text-align:center}
 .reveal{opacity:0;transform:translateY(18px);transition:.8s cubic-bezier(.2,.8,.2,1)}
 .reveal.vis{opacity:1;transform:none}
@@ -147,23 +178,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:.88rem;text-align:center
 <header class="hero" id="inicio">
   <canvas id="rain"></canvas>
   <button class="btn ghost rain-toggle" id="rainBtn" aria-pressed="false">🌧️ Chuva</button>
-  <svg class="jungle" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6f58"/><stop offset="1" stop-color="#1d3a2c"/></linearGradient>
-      <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5141"/><stop offset="1" stop-color="#12261c"/></linearGradient>
-    </defs>
-    <path d="M0 330 L120 250 L210 300 L330 170 L420 250 L520 210 L640 120 L700 150 L760 90 L800 120 L880 200 L1000 160 L1120 240 L1240 190 L1360 260 L1440 230 L1440 600 L0 600Z" fill="url(#m1)" opacity=".55"/>
-    <path d="M760 90 L780 60 L800 120Z" fill="#e8b74a" opacity=".25"/>
-    <path d="M0 420 Q120 360 260 400 T540 380 T820 410 T1100 370 T1440 400 L1440 600 L0 600Z" fill="url(#m2)"/>
-    <g fill="#0c1712">
-      <path d="M0 600 L0 470 Q60 440 130 470 Q200 430 280 480 Q360 450 440 490 Q560 460 660 500 Q780 470 900 500 Q1020 460 1120 495 Q1240 450 1340 485 Q1400 470 1440 480 L1440 600Z"/>
-      <g id="palm"><path d="M100 600 Q108 470 92 360" stroke="#0c1712" stroke-width="10" fill="none"/>
-        <path d="M92 360 Q40 340 0 380 Q50 350 92 365Z M92 360 Q140 330 190 370 Q140 345 92 365Z M92 360 Q70 310 30 300 Q80 320 94 362Z M92 360 Q120 300 170 290 Q120 320 94 362Z M92 360 Q90 320 100 280 Q100 320 95 362Z"/></g>
-      <use href="#palm" transform="translate(1180 30) scale(1.1)"/>
-      <use href="#palm" transform="translate(1290 90) scale(.8)"/>
-      <use href="#palm" transform="translate(260 80) scale(.75)"/>
-    </g>
-  </svg>
+  <div class="bgimg" role="img" aria-label="Cachoeira na selva de Chult"></div>
   <div class="wrap">
     <span class="kicker">D&amp;D 5e · Guia do Jogador · sem spoilers</span>
     <h1>Rumo a Chult</h1>
@@ -180,26 +195,18 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:.88rem;text-align:center
   <h2 class="reveal">A península de Chult</h2>
   <p class="lead reveal">No extremo sul de Faerûn, a semanas de navio da Costa da Espada, fica uma terra que o resto do mundo conhece mais por histórias do que por mapas. Quem volta de lá traz ouro, especiarias, couro de criaturas que não deveriam existir e um olhar cansado.</p>
 
-  <div class="grid g2" style="margin-top:28px">
-    <div class="mapbox reveal">
-      <svg viewBox="0 0 520 420" role="img" aria-label="Mapa estilizado de Chult com pontos clicáveis">
-        <rect width="520" height="420" rx="12" fill="#1b4b5c"/>
-        <g opacity=".18" stroke="#fff" fill="none"><path d="M0 60 Q130 40 260 70 T520 60"/><path d="M0 360 Q140 380 260 350 T520 370"/></g>
-        <path d="M70 120 Q60 70 140 60 Q230 40 300 70 Q380 60 430 110 Q470 160 450 230 Q470 300 410 340 Q330 390 250 370 Q160 380 110 320 Q60 270 80 210 Q50 170 70 120Z" fill="#2f6a47" stroke="#e8b74a55" stroke-width="2"/>
-        <path d="M140 200 Q200 170 260 190 Q330 210 380 170" stroke="#4fb3c9" stroke-width="5" fill="none" opacity=".8"/>
-        <path d="M250 190 Q240 260 280 330" stroke="#4fb3c9" stroke-width="4" fill="none" opacity=".7"/>
-        <path d="M300 250 l18 -30 l18 30Z M330 260 l14 -24 l14 24Z M285 270 l12 -20 l12 20Z" fill="#6c7f63"/>
-        <path d="M390 290 l14 -26 l14 26Z" fill="#a0523e"/>
-        <g class="hot" data-k="porto" transform="translate(150 78)"><circle r="9"/><text x="14" y="5">Porto Nyanzaru</text></g>
-        <g class="hot" data-k="selva" transform="translate(205 240)"><circle r="9"/><text x="14" y="5">A selva</text></g>
-        <g class="hot" data-k="rios" transform="translate(330 180)"><circle r="9"/><text x="14" y="5">Os rios</text></g>
-        <g class="hot" data-k="montes" transform="translate(318 285)"><circle r="9"/><text x="14" y="5">Montanhas e fogo</text></g>
-        <g class="hot" data-k="costa" transform="translate(110 300)"><circle r="9"/><text x="14" y="5">Costas e baías</text></g>
-        <g class="hot" data-k="mar" transform="translate(440 50)"><circle r="9"/><text x="-112" y="5">Rumo ao norte</text></g>
-      </svg>
-      <p style="font-size:.8rem;color:var(--muted);margin:6px 8px 0">Mapa ilustrativo, sem escala. Toque nos pontos.</p>
+  <div class="split">
+    <figure class="fig mapfig reveal" data-full="img/mapa-chult.webp" data-cap="Mapa de Chult, versão dos jogadores (Wizards of the Coast)">
+      <img src="img/mapa-chult-p.webp" alt="Mapa de Chult, versão dos jogadores" loading="lazy">
+      <span class="zoomhint">🔍 ampliar</span>
+      <figcaption>O mapa que os exploradores conhecem: o litoral é desenhado, o interior quase todo em branco.</figcaption>
+    </figure>
+    <div class="card reveal">
+      <h3>Regiões</h3>
+      <div class="regions" id="regions"></div>
+      <div id="mapInfo"></div>
+      <div class="note" style="margin-bottom:0">Repare no miolo do mapa: hexágonos vazios. É isso mesmo. Quem for, desenha.</div>
     </div>
-    <div class="card reveal" id="mapInfo"></div>
   </div>
 
   <div class="grid g3" style="margin-top:22px">
@@ -207,9 +214,15 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:.88rem;text-align:center
     <div class="card reveal"><div class="ico">🦖</div><h3>Feras antigas</h3><p>Em Chult ainda vivem dinossauros, de lagartos do tamanho de um cachorro a colossos que fazem o chão tremer. Alguns são domesticados, a maioria não.</p></div>
     <div class="card reveal"><div class="ico">🏛️</div><h3>Reinos perdidos</h3><p>Antes de virar selva, Chult teve reinos ricos e orgulhosos. Hoje sobram estátuas cobertas de musgo, escadarias que somem no mato e lendas que ninguém confirma.</p></div>
     <div class="card reveal"><div class="ico">🧟</div><h3>Mortos que andam</h3><p>Exploradores contam que há mortos-vivos vagando pelo interior, às vezes em bandos. Ninguém em Porto Nyanzaru gosta de falar disso depois do pôr do sol.</p></div>
+    <div class="card reveal feature"><img src="img/almiraj.webp" alt="Almiraj, coelho com chifre" loading="lazy"><div><h3>Nem tudo morde</h3><p style="margin:0">Algumas criaturas de Chult são só estranhas. Coelhos com chifre, lagartos que cantam, flores que se mexem. Algumas.</p></div></div>
     <div class="card reveal"><div class="ico">🦟</div><h3>O inimigo pequeno</h3><p>Febres, parasitas e insetos derrubam mais viajantes do que qualquer monstro. Repelente, água fervida e um bom curandeiro valem ouro.</p></div>
     <div class="card reveal"><div class="ico">☀️</div><h3>Deuses e fé</h3><p>Os chultanos têm um deus antigo da criação e da selva, Ubtao, mas a devoção a ele esfriou. Hoje muitos cultuam deuses de Faerûn, e templos de várias crenças dividem o mesmo porto.</p></div>
   </div>
+
+  <figure class="fig banner reveal" data-full="img/selva-mortos.webp" data-cap="A selva de Chult (arte: Wizards of the Coast)">
+    <img src="img/selva-mortos.webp" alt="Exploradora fugindo de mortos-vivos na selva" loading="lazy" style="object-position:center 30%">
+    <figcaption><b>Ninguém entra sozinho</b>Os relatos que voltam do interior costumam ser contados por quem correu muito.</figcaption>
+  </figure>
 </div></section>
 
 <!-- PORTO -->
@@ -217,13 +230,29 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:.88rem;text-align:center
   <h2 class="reveal">Porto Nyanzaru</h2>
   <p class="lead reveal">A única grande cidade de Chult e a porta de entrada da península. Barulhenta, colorida, rica e um pouco perigosa. Quem quer entrar na selva começa aqui: compra suprimentos, contrata um guia e escuta os boatos certos.</p>
 
+  <figure class="fig banner reveal" data-full="img/corrida-dinossauros.webp" data-cap="Corrida de dinossauros em Porto Nyanzaru (arte: Wizards of the Coast)">
+    <img src="img/corrida-dinossauros.webp" alt="Corrida de dinossauros pelas ruas de Porto Nyanzaru" loading="lazy" style="object-position:center 35%">
+    <figcaption><b>Dia de corrida</b>As ruas param, as apostas correm, e é melhor não ficar no meio do caminho.</figcaption>
+  </figure>
+
   <div class="tabs reveal" id="portoTabs">
     <button data-t="0" class="on">Quem manda</button>
     <button data-t="1">O que fazer</button>
     <button data-t="2">Quem você encontra</button>
     <button data-t="3">Etiqueta local</button>
   </div>
-  <div class="card reveal" id="portoBox"></div>
+  <div class="split" style="margin-top:0">
+    <div class="card reveal" id="portoBox"></div>
+    <figure class="fig portimg reveal" data-full="img/mapa-porto-nyanzaru.webp" data-cap="Porto Nyanzaru, versão dos jogadores (Wizards of the Coast)" data-big="1">
+      <img src="img/mapa-porto-nyanzaru-p.webp" alt="Mapa de Porto Nyanzaru" loading="lazy" style="object-position:center 40%">
+      <span class="zoomhint">🔍 ampliar</span>
+      <figcaption>Mapa da cidade. Toque para ver em tamanho grande.</figcaption>
+    </figure>
+  </div>
+  <figure class="fig reveal" style="margin-top:20px" data-full="img/chultanos.webp" data-cap="Chultanos (arte: Wizards of the Coast)">
+    <img src="img/chultanos.webp" alt="Chultanos com roupas tradicionais" loading="lazy" style="background:#000">
+    <figcaption>Gente de Chult: roupas leves, cores vivas e muito comércio.</figcaption>
+  </figure>
 
   <div class="note reveal"><b>Dica:</b> a cidade é cheia de gente com quem negociar, discutir e fazer amizade. Personagens bons de conversa, de comércio ou de investigação terão muito o que fazer antes de pisar na lama.</div>
 </div></section>
@@ -343,8 +372,10 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:.88rem;text-align:center
   <details><summary>Posso usar algo fora dos livros oficiais?</summary><div class="in">Por padrão, não. Unearthed Arcana e homebrew só com liberação do mestre, caso a caso.</div></details>
 </div></section>
 
+<div id="lb" role="dialog" aria-label="Imagem ampliada"><img alt=""><div class="cap"></div></div>
+
 <footer><div class="wrap">
-  Guia feito para a nossa mesa. Texto original, sem material copiado de livros. Dungeons &amp; Dragons e Forgotten Realms são marcas da Wizards of the Coast; esta página é um projeto de fã, sem fins comerciais.
+  Guia feito para a nossa mesa. Texto original da mesa. Mapas e ilustrações © Wizards of the Coast, usados aqui só para a nossa mesa. Dungeons &amp; Dragons e Forgotten Realms são marcas da Wizards of the Coast; esta página é um projeto de fã, sem fins comerciais.
 </div></footer>
 
 <script>
@@ -359,8 +390,13 @@ const MAP={
   costa:["🏝️ Costas e baías","O litoral é recortado por baías, enseadas e manguezais. Há pescadores, piratas, naufrágios e coisas grandes nadando perto da costa."],
   mar:["⛵ Rumo ao norte","Ao norte, atravessando o mar, ficam os reinos ricos do sul de Faerûn e, mais acima, a Costa da Espada, onde nossa história começa."]
 };
-function showMap(k){$$('.hot').forEach(h=>h.classList.toggle('on',h.dataset.k===k));const [t,d]=MAP[k];$('#mapInfo').innerHTML=`<h3>${t}</h3><p>${d}</p>`}
-$$('.hot').forEach(h=>h.addEventListener('click',()=>showMap(h.dataset.k)));showMap('porto');
+$('#regions').innerHTML=Object.entries(MAP).map(([k,[t]])=>`<button data-k="${k}">${t}</button>`).join('');
+function showMap(k){$$('#regions button').forEach(h=>h.classList.toggle('on',h.dataset.k===k));const [t,d]=MAP[k];$('#mapInfo').innerHTML=`<h3>${t}</h3><p>${d}</p>`}
+$$('#regions button').forEach(h=>h.addEventListener('click',()=>showMap(h.dataset.k)));showMap('porto');
+/* lightbox */
+const lb=$('#lb');
+$$('figure.fig').forEach(f=>f.addEventListener('click',()=>{lb.querySelector('img').src=f.dataset.full||f.querySelector('img').src;lb.querySelector('.cap').textContent=f.dataset.cap||'';lb.classList.toggle('big',!!f.dataset.big&&innerWidth<900);lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 
 /* ---------- PORTO ---------- */
 const PORTO=[
@@ -376,8 +412,8 @@ $('#portoBox').innerHTML=PORTO[0];
 const SPECIES=[
  {id:'humano',n:'Humano chultano',t:'chult',s:'Nativo da península',d:'Os chultanos são o povo humano da península. Um personagem daqui pode ter crescido em Porto Nyanzaru, numa aldeia da costa ou ter partido jovem para o norte e estar voltando. Conhece costumes e histórias que os forasteiros não conhecem.'},
  {id:'tortle',n:'Tortle',t:'chult',s:'Viajante de casco',d:'Povo tartaruga que vive pelas costas e pântanos do sul. Muitos tortles passam a vida viajando para conhecer o mundo antes de assentar. Carregam a casa nas costas, o que é ótimo numa selva sem abrigo.'},
- {id:'tabaxi',n:'Tabaxi',t:'chult',s:'Felino curioso',d:'Povo felino movido por curiosidade. Um tabaxi pode ter vindo de terras distantes atrás de histórias, objetos raros ou simplesmente para ver o que ninguém viu. Ágil, ótimo escalador.'},
- {id:'aarakocra',n:'Aarakocra',t:'chult',s:'Asas sobre a selva',d:'Povo alado que gosta de picos e céu aberto. Ver a selva de cima é uma vantagem enorme numa expedição, mas lembre que a copa das árvores é fechada e nem sempre deixa voar.'},
+ {id:'tabaxi',img:'img/tabaxi.webp',n:'Tabaxi',t:'chult',s:'Felino curioso',d:'Povo felino movido por curiosidade. Um tabaxi pode ter vindo de terras distantes atrás de histórias, objetos raros ou simplesmente para ver o que ninguém viu. Ágil, ótimo escalador.'},
+ {id:'aarakocra',img:'img/aarakocra.webp',n:'Aarakocra',t:'chult',s:'Asas sobre a selva',d:'Povo alado que gosta de picos e céu aberto. Ver a selva de cima é uma vantagem enorme numa expedição, mas lembre que a copa das árvores é fechada e nem sempre deixa voar.'},
  {id:'lagarto',n:'Povo-lagarto',t:'chult',s:'Prático e frio',d:'Répteis de pensamento prático e costumes estranhos aos humanos. Nadam bem, aguentam a vida selvagem e veem o mundo de um jeito muito direto. Ótimo para quem gosta de interpretar alguém diferente.'},
  {id:'firbolg',n:'Firbolg',t:'chult',s:'Guardião da floresta',d:'Gigantes gentis ligados à natureza. Um firbolg pode ter vindo para Chult para entender uma floresta muito mais selvagem que as do norte.'},
  {id:'goliath',n:'Golias',t:'chult',s:'Filho das montanhas',d:'Grandes e competitivos, gostam de desafios físicos. As montanhas do interior de Chult são um bom motivo para um golias se interessar pela expedição.'},
@@ -453,7 +489,7 @@ function buildChoices(el,list,key,filter){
 function showDetail(el,list,key){
   const d=$(el+'D'),x=list.find(i=>i.id===st[key]);
   if(!x){d.classList.remove('show');return}
-  d.innerHTML=`<h3>${x.n}</h3><p style="margin:0">${x.d}</p>`;d.classList.add('show');
+  d.innerHTML=`${x.img?`<img class="dimg" src="${x.img}" alt="${x.n}">`:''}<h3>${x.n}</h3><p style="margin:0">${x.d}</p><div style="clear:both"></div>`;d.classList.add('show');
 }
 buildChoices('#species',SPECIES,'sp','all');
 buildChoices('#classes',CLASSES,'cl');
