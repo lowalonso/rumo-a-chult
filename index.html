@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rumo a Chult · Guia do Jogador</title>
+<meta name="description" content="Guia sem spoilers para os jogadores da nossa campanha de D&D 5e em Chult: cenário, tom da aventura e criação de personagem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌴</text></svg>">
+<style>
+:root{
+  --bg:#0c1712; --bg2:#12221a; --card:#172b21; --card2:#1d3529; --line:#2c4a3a;
+  --ink:#eef3e8; --muted:#a9bcae; --gold:#e8b74a; --gold2:#f5d68a; --red:#d9614c; --teal:#58c4a8;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;letter-spacing:.02em;line-height:1.2}
+h2{font-size:clamp(1.6rem,3vw,2.3rem);margin:0 0 .4rem;color:var(--gold2)}
+h3{font-size:1.15rem;margin:.2rem 0 .5rem;color:var(--gold)}
+a{color:var(--gold2)}
+p{margin:.4rem 0 .9rem}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.lead{color:var(--muted);font-size:1.08rem;max-width:760px}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(12,23,18,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:8px 20px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--muted);font-weight:500;font-size:.92rem;padding:7px 12px;border-radius:999px;transition:.2s}
+nav a:hover,nav a.on{color:var(--bg);background:var(--gold)}
+
+/* HERO */
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden;
+  background:radial-gradient(1200px 600px at 70% 10%,#f0a64a55,transparent 60%),
+             radial-gradient(900px 500px at 10% 0%,#3e8a6a55,transparent 60%),
+             linear-gradient(#24463a,#0c1712 85%)}
+.hero svg.jungle{position:absolute;inset:auto 0 0 0;width:100%;height:70%}
+.hero .wrap{position:relative;padding-bottom:9vh}
+.kicker{display:inline-block;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);padding:4px 12px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(2.6rem,7vw,5.4rem);margin:0;color:#fff;text-shadow:0 4px 30px #000a}
+.hero p{font-size:clamp(1.05rem,2vw,1.3rem);max-width:640px;color:#e3ecdf;text-shadow:0 2px 12px #000c}
+.btn{display:inline-block;background:var(--gold);color:#1a1405;font-weight:600;padding:12px 22px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font-size:1rem;transition:.2s}
+.btn:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.rain-toggle{position:absolute;top:18px;right:18px;z-index:3;font-size:.85rem}
+canvas#rain{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1s}
+canvas#rain.on{opacity:1}
+
+section{padding:80px 0;border-bottom:1px solid #ffffff0d}
+section:nth-of-type(even){background:var(--bg2)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card .ico{font-size:1.8rem;line-height:1;margin-bottom:8px}
+.pill{display:inline-block;font-size:.78rem;padding:3px 10px;border-radius:999px;background:#ffffff12;color:var(--muted);margin:2px 4px 2px 0}
+.note{border-left:4px solid var(--gold);background:#e8b74a14;padding:14px 18px;border-radius:0 12px 12px 0;margin:18px 0}
+.note.red{border-color:var(--red);background:#d9614c14}
+
+/* Meters (tom) */
+.meter{margin:14px 0}
+.meter .lbl{display:flex;justify-content:space-between;font-size:.9rem;color:var(--muted)}
+.meter .bar{height:10px;background:#ffffff12;border-radius:999px;overflow:hidden;margin-top:6px}
+.meter .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:999px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+
+/* Accordion */
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}
+summary{cursor:pointer;padding:16px 20px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"–"}
+details .in{padding:0 20px 16px;color:#dbe5d8}
+
+/* Map */
+.mapbox{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px}
+.mapbox svg{width:100%;height:auto;display:block}
+.hot{cursor:pointer}
+.hot circle{fill:var(--gold);stroke:#1a1405;stroke-width:2;transition:.2s}
+.hot:hover circle,.hot.on circle{fill:#fff;r:11}
+.hot text{fill:#fff;font:600 13px Inter;paint-order:stroke;stroke:#0c1712;stroke-width:4px}
+#mapInfo{min-height:120px}
+
+/* Tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.tabs button{background:var(--card);color:var(--muted);border:1px solid var(--line);padding:8px 14px;border-radius:999px;cursor:pointer;font:500 .92rem Inter}
+.tabs button.on{background:var(--gold);color:#1a1405;border-color:var(--gold)}
+
+/* Choice cards (builder) */
+.choices{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.choice{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;text-align:left;color:var(--ink);font:inherit;transition:.15s}
+.choice:hover{border-color:var(--gold)}
+.choice.on{border-color:var(--gold);background:#e8b74a1f;box-shadow:0 0 0 1px var(--gold) inset}
+.choice b{display:block;font-size:.98rem}
+.choice small{color:var(--muted);font-size:.8rem;line-height:1.35;display:block;margin-top:3px}
+.step{display:flex;align-items:center;gap:12px;margin:34px 0 12px}
+.step .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1a1405;font-weight:700;display:grid;place-items:center}
+.step h3{margin:0}
+.detail{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:12px;display:none}
+.detail.show{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+textarea,input[type=text]{width:100%;background:#0b1510;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit}
+textarea{min-height:84px;resize:vertical}
+label.q{display:block;font-weight:600;margin:14px 0 6px}
+.sheet{background:linear-gradient(160deg,#f3e6c4,#e2cf9f);color:#2b2012;border-radius:14px;padding:26px;box-shadow:0 20px 50px #0008;font-family:Georgia,serif}
+.sheet h3{color:#6b3c12;font-size:1.5rem;margin:0}
+.sheet .row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.sheet .tag{background:#6b3c1218;border:1px solid #6b3c1244;border-radius:999px;padding:3px 12px;font-size:.9rem}
+.sheet ul{padding-left:20px;margin:8px 0}
+.sheet .muted{color:#6c5a3f;font-style:italic}
+
+/* Kit */
+.kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.kit label{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.kit input{margin-top:5px;accent-color:var(--gold);width:18px;height:18px}
+.kit small{color:var(--muted);display:block}
+.total{position:sticky;bottom:12px;margin-top:16px;background:var(--gold);color:#1a1405;border-radius:999px;padding:10px 20px;font-weight:600;display:inline-block;box-shadow:0 8px 24px #0007}
+
+/* Party */
+.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.role{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.role .who{font-size:.82rem;color:var(--teal);margin-top:6px;min-height:1.2em}
+
+footer{padding:40px 0 60px;color:var(--muted);font-size:.88rem;text-align:center}
+.reveal{opacity:0;transform:translateY(18px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+.reveal.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a href="#inicio">Início</a>
+  <a href="#chult">Chult</a>
+  <a href="#porto">Porto Nyanzaru</a>
+  <a href="#aventura">A aventura</a>
+  <a href="#regras">Regras da mesa</a>
+  <a href="#criador">Criar personagem</a>
+  <a href="#grupo">O grupo</a>
+  <a href="#kit">Kit de selva</a>
+  <a href="#faq">Dúvidas</a>
+</div></nav>
+
+<header class="hero" id="inicio">
+  <canvas id="rain"></canvas>
+  <button class="btn ghost rain-toggle" id="rainBtn" aria-pressed="false">🌧️ Chuva</button>
+  <svg class="jungle" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f6f58"/><stop offset="1" stop-color="#1d3a2c"/></linearGradient>
+      <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5141"/><stop offset="1" stop-color="#12261c"/></linearGradient>
+    </defs>
+    <path d="M0 330 L120 250 L210 300 L330 170 L420 250 L520 210 L640 120 L700 150 L760 90 L800 120 L880 200 L1000 160 L1120 240 L1240 190 L1360 260 L1440 230 L1440 600 L0 600Z" fill="url(#m1)" opacity=".55"/>
+    <path d="M760 90 L780 60 L800 120Z" fill="#e8b74a" opacity=".25"/>
+    <path d="M0 420 Q120 360 260 400 T540 380 T820 410 T1100 370 T1440 400 L1440 600 L0 600Z" fill="url(#m2)"/>
+    <g fill="#0c1712">
+      <path d="M0 600 L0 470 Q60 440 130 470 Q200 430 280 480 Q360 450 440 490 Q560 460 660 500 Q780 470 900 500 Q1020 460 1120 495 Q1240 450 1340 485 Q1400 470 1440 480 L1440 600Z"/>
+      <g id="palm"><path d="M100 600 Q108 470 92 360" stroke="#0c1712" stroke-width="10" fill="none"/>
+        <path d="M92 360 Q40 340 0 380 Q50 350 92 365Z M92 360 Q140 330 190 370 Q140 345 92 365Z M92 360 Q70 310 30 300 Q80 320 94 362Z M92 360 Q120 300 170 290 Q120 320 94 362Z M92 360 Q90 320 100 280 Q100 320 95 362Z"/></g>
+      <use href="#palm" transform="translate(1180 30) scale(1.1)"/>
+      <use href="#palm" transform="translate(1290 90) scale(.8)"/>
+      <use href="#palm" transform="translate(260 80) scale(.75)"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <span class="kicker">D&amp;D 5e · Guia do Jogador · sem spoilers</span>
+    <h1>Rumo a Chult</h1>
+    <p>Selva sem fim, rios cor de barro, ruínas engolidas por raízes e uma cidade portuária onde dinossauros correm pelas ruas em dia de corrida. Este guia mostra o que seu personagem saberia antes de partir, e ajuda você a criar alguém que valha a pena levar para lá.</p>
+    <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+      <a class="btn" href="#criador">Criar meu personagem</a>
+      <a class="btn ghost" href="#chult">Conhecer Chult</a>
+    </p>
+  </div>
+</header>
+
+<!-- CHULT -->
+<section id="chult"><div class="wrap">
+  <h2 class="reveal">A península de Chult</h2>
+  <p class="lead reveal">No extremo sul de Faerûn, a semanas de navio da Costa da Espada, fica uma terra que o resto do mundo conhece mais por histórias do que por mapas. Quem volta de lá traz ouro, especiarias, couro de criaturas que não deveriam existir e um olhar cansado.</p>
+
+  <div class="grid g2" style="margin-top:28px">
+    <div class="mapbox reveal">
+      <svg viewBox="0 0 520 420" role="img" aria-label="Mapa estilizado de Chult com pontos clicáveis">
+        <rect width="520" height="420" rx="12" fill="#1b4b5c"/>
+        <g opacity=".18" stroke="#fff" fill="none"><path d="M0 60 Q130 40 260 70 T520 60"/><path d="M0 360 Q140 380 260 350 T520 370"/></g>
+        <path d="M70 120 Q60 70 140 60 Q230 40 300 70 Q380 60 430 110 Q470 160 450 230 Q470 300 410 340 Q330 390 250 370 Q160 380 110 320 Q60 270 80 210 Q50 170 70 120Z" fill="#2f6a47" stroke="#e8b74a55" stroke-width="2"/>
+        <path d="M140 200 Q200 170 260 190 Q330 210 380 170" stroke="#4fb3c9" stroke-width="5" fill="none" opacity=".8"/>
+        <path d="M250 190 Q240 260 280 330" stroke="#4fb3c9" stroke-width="4" fill="none" opacity=".7"/>
+        <path d="M300 250 l18 -30 l18 30Z M330 260 l14 -24 l14 24Z M285 270 l12 -20 l12 20Z" fill="#6c7f63"/>
+        <path d="M390 290 l14 -26 l14 26Z" fill="#a0523e"/>
+        <g class="hot" data-k="porto" transform="translate(150 78)"><circle r="9"/><text x="14" y="5">Porto Nyanzaru</text></g>
+        <g class="hot" data-k="selva" transform="translate(205 240)"><circle r="9"/><text x="14" y="5">A selva</text></g>
+        <g class="hot" data-k="rios" transform="translate(330 180)"><circle r="9"/><text x="14" y="5">Os rios</text></g>
+        <g class="hot" data-k="montes" transform="translate(318 285)"><circle r="9"/><text x="14" y="5">Montanhas e fogo</text></g>
+        <g class="hot" data-k="costa" transform="translate(110 300)"><circle r="9"/><text x="14" y="5">Costas e baías</text></g>
+        <g class="hot" data-k="mar" transform="translate(440 50)"><circle r="9"/><text x="-112" y="5">Rumo ao norte</text></g>
+      </svg>
+      <p style="font-size:.8rem;color:var(--muted);margin:6px 8px 0">Mapa ilustrativo, sem escala. Toque nos pontos.</p>
+    </div>
+    <div class="card reveal" id="mapInfo"></div>
+  </div>
+
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card reveal"><div class="ico">🌡️</div><h3>Calor e chuva</h3><p>Faz calor o ano todo, e o ar parece água. Temporais caem de repente e param do mesmo jeito. Armadura pesada e roupa grossa cansam muito mais aqui.</p></div>
+    <div class="card reveal"><div class="ico">🦖</div><h3>Feras antigas</h3><p>Em Chult ainda vivem dinossauros, de lagartos do tamanho de um cachorro a colossos que fazem o chão tremer. Alguns são domesticados, a maioria não.</p></div>
+    <div class="card reveal"><div class="ico">🏛️</div><h3>Reinos perdidos</h3><p>Antes de virar selva, Chult teve reinos ricos e orgulhosos. Hoje sobram estátuas cobertas de musgo, escadarias que somem no mato e lendas que ninguém confirma.</p></div>
+    <div class="card reveal"><div class="ico">🧟</div><h3>Mortos que andam</h3><p>Exploradores contam que há mortos-vivos vagando pelo interior, às vezes em bandos. Ninguém em Porto Nyanzaru gosta de falar disso depois do pôr do sol.</p></div>
+    <div class="card reveal"><div class="ico">🦟</div><h3>O inimigo pequeno</h3><p>Febres, parasitas e insetos derrubam mais viajantes do que qualquer monstro. Repelente, água fervida e um bom curandeiro valem ouro.</p></div>
+    <div class="card reveal"><div class="ico">☀️</div><h3>Deuses e fé</h3><p>Os chultanos têm um deus antigo da criação e da selva, Ubtao, mas a devoção a ele esfriou. Hoje muitos cultuam deuses de Faerûn, e templos de várias crenças dividem o mesmo porto.</p></div>
+  </div>
+</div></section>
+
+<!-- PORTO -->
+<section id="porto"><div class="wrap">
+  <h2 class="reveal">Porto Nyanzaru</h2>
+  <p class="lead reveal">A única grande cidade de Chult e a porta de entrada da península. Barulhenta, colorida, rica e um pouco perigosa. Quem quer entrar na selva começa aqui: compra suprimentos, contrata um guia e escuta os boatos certos.</p>
+
+  <div class="tabs reveal" id="portoTabs">
+    <button data-t="0" class="on">Quem manda</button>
+    <button data-t="1">O que fazer</button>
+    <button data-t="2">Quem você encontra</button>
+    <button data-t="3">Etiqueta local</button>
+  </div>
+  <div class="card reveal" id="portoBox"></div>
+
+  <div class="note reveal"><b>Dica:</b> a cidade é cheia de gente com quem negociar, discutir e fazer amizade. Personagens bons de conversa, de comércio ou de investigação terão muito o que fazer antes de pisar na lama.</div>
+</div></section>
+
+<!-- AVENTURA -->
+<section id="aventura"><div class="wrap">
+  <h2 class="reveal">Que tipo de aventura é esta?</h2>
+  <p class="lead reveal">Uma campanha de expedição. Vocês vão preparar uma viagem para um lugar onde quase ninguém vai, atravessar uma selva hostil e encarar o que encontrarem lá. É uma história de sobrevivência, descoberta e coragem, com perigo de verdade.</p>
+
+  <div class="grid g2" style="margin-top:26px">
+    <div class="card reveal" id="tom">
+      <h3>O tom, em números</h3>
+      <div class="meter"><div class="lbl"><span>Exploração e viagem</span><span>muito</span></div><div class="bar"><i data-w="92"></i></div></div>
+      <div class="meter"><div class="lbl"><span>Perigo e letalidade</span><span>alto</span></div><div class="bar"><i data-w="88"></i></div></div>
+      <div class="meter"><div class="lbl"><span>Sobrevivência e recursos</span><span>alto</span></div><div class="bar"><i data-w="75"></i></div></div>
+      <div class="meter"><div class="lbl"><span>Combate</span><span>frequente</span></div><div class="bar"><i data-w="70"></i></div></div>
+      <div class="meter"><div class="lbl"><span>Enigmas e armadilhas</span><span>bastante</span></div><div class="bar"><i data-w="65"></i></div></div>
+      <div class="meter"><div class="lbl"><span>Interpretação e política</span><span>presente</span></div><div class="bar"><i data-w="50"></i></div></div>
+      <div class="meter"><div class="lbl"><span>Humor e pulp</span><span>tem espaço</span></div><div class="bar"><i data-w="45"></i></div></div>
+    </div>
+    <div class="reveal">
+      <details open><summary>🧭 Exploração de verdade</summary><div class="in">O mapa começa quase vazio. O grupo decide para onde ir, quanto levar e quando voltar. Perder-se é possível, e encontrar algo que ninguém viu há séculos também.</div></details>
+      <details><summary>💀 Personagens podem morrer</summary><div class="in">A selva não pega leve, e o mestre não vai trapacear nos dados para salvar ninguém. Jogue com cuidado, fuja quando precisar e tenha uma ideia de personagem reserva guardada. Morrer aqui faz parte da história, não é castigo.</div></details>
+      <details><summary>🎒 Recursos contam</summary><div class="in">Água, comida, flechas, magias e pontos de vida acabam. Planejar a mochila e o caminho é parte do jogo, e quem ignora isso sente na pele.</div></details>
+      <details><summary>🧩 Pense antes de tocar</summary><div class="in">Lugares antigos guardam segredos e defesas. Jogadores curiosos, que observam, perguntam e testam ideias, se dão muito bem.</div></details>
+      <details><summary>🎭 Aventura pulp</summary><div class="in">Pense em filmes de exploração: corridas de dinossauro, pontes de corda, canoas na correnteza, ruínas misteriosas. Tem espaço para heroísmo exagerado e risadas, mesmo com o perigo sempre por perto.</div></details>
+    </div>
+  </div>
+
+  <div class="note red reveal"><b>Combinado de mesa:</b> esta página não conta nada além do que seus personagens saberiam. Se você já leu a aventura, guarde para você, e se ficar curioso, pergunte ao mestre em vez de pesquisar.</div>
+</div></section>
+
+<!-- REGRAS -->
+<section id="regras"><div class="wrap">
+  <h2 class="reveal">Regras da mesa</h2>
+  <p class="lead reveal">O que foi decidido para esta campanha. Em caso de dúvida, o mestre tem a palavra final.</p>
+  <div class="grid g3" style="margin-top:24px">
+    <div class="card reveal"><div class="ico">📘</div><h3>Regras de 2024</h3><p>Jogamos com as regras de 2024. Conteúdo de 2014 é permitido: cada jogador escolhe a edição da sua classe (por exemplo, guardião de 2014 ou de 2024).</p><p style="font-size:.9rem;color:var(--muted)">Se misturar raça ou antecedente de 2014 com as regras de 2024, combine com o mestre de onde vêm os aumentos de atributo.</p></div>
+    <div class="card reveal"><div class="ico">🚫</div><h3>Sem UA nem homebrew</h3><p>Unearthed Arcana e material caseiro ficam de fora por padrão. Tem uma ideia especial? Mostre ao mestre, que libera caso a caso.</p></div>
+    <div class="card reveal"><div class="ico">⬆️</div><h3>Nível 2, logo 3</h3><p>Os personagens começam no nível 2. Depois de um prólogo curto, todos sobem para o nível 3, então já pense na sua subclasse.</p></div>
+    <div class="card reveal"><div class="ico">👥</div><h3>Quatro ou mais</h3><p>A mesa terá pelo menos 4 jogadores. Converse com o grupo para não repetir funções demais, veja a seção <a href="#grupo">O grupo</a>.</p></div>
+    <div class="card reveal"><div class="ico">🗺️</div><h3>Owlbear Rodeo</h3><p>Jogamos online no Owlbear Rodeo. Prepare um retrato ou um token do seu personagem.</p></div>
+    <div class="card reveal"><div class="ico">🎲</div><h3>Ficha no DiceCloud</h3><p>As fichas ficam no DiceCloud. Monte a sua lá e compartilhe o link com o mestre antes da primeira sessão.</p></div>
+  </div>
+  <div class="note reveal"><b>Onde tudo começa:</b> a história começa na Costa da Espada, longe de Chult. Os personagens já se conhecem ou vão se conhecer num trabalho. Pense em por que seu personagem aceitaria um contrato arriscado e em como ele se daria com os outros.</div>
+</div></section>
+
+<!-- CRIADOR -->
+<section id="criador"><div class="wrap">
+  <h2 class="reveal">Crie seu personagem</h2>
+  <p class="lead">Escolha as peças abaixo para ver dicas de como cada uma funciona em Chult. No fim, você ganha um resumo para mandar ao mestre. Tudo fica salvo neste navegador.</p>
+
+  <div class="step"><div class="n">1</div><h3>Espécie (raça)</h3></div>
+  <div class="tabs" id="spFilter">
+    <button data-f="all" class="on">Todas</button><button data-f="chult">Combinam com Chult</button><button data-f="classic">Clássicas</button>
+  </div>
+  <div class="choices" id="species"></div>
+  <div class="detail" id="speciesD"></div>
+
+  <div class="step"><div class="n">2</div><h3>Classe</h3></div>
+  <div class="choices" id="classes"></div>
+  <div class="detail" id="classesD"></div>
+
+  <div class="step"><div class="n">3</div><h3>Antecedente</h3></div>
+  <div class="choices" id="bgs"></div>
+  <div class="detail" id="bgsD"></div>
+
+  <div class="step"><div class="n">4</div><h3>Papel na expedição</h3></div>
+  <div class="choices" id="roleC"></div>
+  <div class="detail" id="roleCD"></div>
+
+  <div class="step"><div class="n">5</div><h3>Quem é você?</h3></div>
+  <div class="grid g2">
+    <div>
+      <label class="q" for="fName">Nome do personagem</label><input type="text" id="fName" placeholder="Ex.: Ayo Tembe">
+      <label class="q" for="fWhy">Por que você topa ir para o fim do mundo?</label><textarea id="fWhy" placeholder="Dinheiro, fé, curiosidade, dívida, fuga, um mapa velho de família..."></textarea>
+    </div>
+    <div>
+      <label class="q" for="fBond">Quem ou o que você deixou para trás?</label><textarea id="fBond" placeholder="Uma pessoa, um lugar, uma promessa."></textarea>
+      <label class="q" for="fFear">Do que seu personagem tem medo?</label><textarea id="fFear" placeholder="Algo que a selva pode cutucar."></textarea>
+    </div>
+  </div>
+  <p style="margin-top:14px"><button class="btn ghost" id="rollBtn">🎲 Me dá uma ideia</button></p>
+
+  <div class="step"><div class="n">6</div><h3>Seu resumo</h3></div>
+  <div class="sheet" id="sheet"></div>
+  <p style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+    <button class="btn" id="copyBtn">Copiar resumo para o mestre</button>
+    <button class="btn ghost" id="resetBtn">Recomeçar</button>
+  </p>
+</div></section>
+
+<!-- GRUPO -->
+<section id="grupo"><div class="wrap">
+  <h2 class="reveal">Montando o grupo</h2>
+  <p class="lead reveal">Numa expedição, cada um tem um trabalho. Não precisa cobrir tudo, mas um grupo que tem pelo menos alguém para cada linha abaixo sofre bem menos. Marque o seu papel no passo 4 do criador e combine o resto com a mesa.</p>
+  <div class="roles" id="rolesGrid" style="margin-top:22px"></div>
+</div></section>
+
+<!-- KIT -->
+<section id="kit"><div class="wrap">
+  <h2 class="reveal">Kit de selva</h2>
+  <p class="lead reveal">Quase tudo isso se compra em Porto Nyanzaru, então não precisa gastar seu ouro inicial agora. Use a lista para planejar. Marque o que pretende levar e veja o total aproximado.</p>
+  <div class="kit" id="kitList" style="margin-top:20px"></div>
+  <div class="total" id="kitTotal">Total: 0 PO</div>
+  <div class="note"><b>Fique sabendo:</b> armadura pesada é rara e cara em Chult, e cansa muito no calor. Se o seu conceito depende dela, traga a sua de casa e esteja pronto para suar.</div>
+</div></section>
+
+<!-- FAQ -->
+<section id="faq"><div class="wrap">
+  <h2 class="reveal">Dúvidas comuns</h2>
+  <details><summary>Preciso saber algo de Forgotten Realms?</summary><div class="in">Não. Tudo o que seu personagem precisa saber está aqui ou será contado em jogo. Se quiser um sabor, leia sobre a Costa da Espada e Baldur's Gate, que é de onde a história parte.</div></details>
+  <details><summary>Posso ser nativo de Chult?</summary><div class="in">Pode, e é ótimo. Um personagem chultano conhece costumes, comidas e histórias da terra, mas não necessariamente o interior da selva, que é vasto e perigoso até para quem nasceu lá. Combine com o mestre o que ele sabe.</div></details>
+  <details><summary>Posso jogar com uma classe de 2014?</summary><div class="in">Sim. Cada jogador escolhe a edição da sua classe. Só não misture partes de edições diferentes da mesma classe.</div></details>
+  <details><summary>E se meu personagem morrer?</summary><div class="in">Você traz o personagem reserva. O mestre vai encontrar um jeito de colocá-lo na história o quanto antes. Deixe uma ideia pronta, nem que seja uma linha.</div></details>
+  <details><summary>Preciso de um personagem bom ou mau?</summary><div class="in">Precisa de um personagem que queira trabalhar em equipe e que tenha motivo para seguir em frente quando a coisa apertar. Anti-heróis são bem-vindos, traidores do grupo não.</div></details>
+  <details><summary>Posso usar algo fora dos livros oficiais?</summary><div class="in">Por padrão, não. Unearthed Arcana e homebrew só com liberação do mestre, caso a caso.</div></details>
+</div></section>
+
+<footer><div class="wrap">
+  Guia feito para a nossa mesa. Texto original, sem material copiado de livros. Dungeons &amp; Dragons e Forgotten Realms são marcas da Wizards of the Coast; esta página é um projeto de fã, sem fins comerciais.
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- MAPA ---------- */
+const MAP={
+  porto:["⚓ Porto Nyanzaru","Na costa norte, a cidade que liga Chult ao mundo. Navios da Costa da Espada, de Amn e de Calimshan chegam carregados e voltam com madeira, especiarias, pedras e bichos exóticos. É o lugar mais seguro da península, o que não quer dizer muito."],
+  selva:["🌿 A selva","Floresta fechada que cobre quase tudo. Em alguns trechos dá para ver o céu, em outros não se enxerga dez metros à frente. Viagens que parecem curtas no mapa levam dias de facão."],
+  rios:["🛶 Os rios","Rios largos e lamacentos são as estradas de Chult. De canoa se vai mais longe e mais rápido, mas a água tem suas próprias ameaças e não se bebe sem ferver."],
+  montes:["🌋 Montanhas e fogo","O interior tem serras altas e montanhas que fumegam. Dizem que povos alados vivem nos picos, longe da selva e de quem vem de fora."],
+  costa:["🏝️ Costas e baías","O litoral é recortado por baías, enseadas e manguezais. Há pescadores, piratas, naufrágios e coisas grandes nadando perto da costa."],
+  mar:["⛵ Rumo ao norte","Ao norte, atravessando o mar, ficam os reinos ricos do sul de Faerûn e, mais acima, a Costa da Espada, onde nossa história começa."]
+};
+function showMap(k){$$('.hot').forEach(h=>h.classList.toggle('on',h.dataset.k===k));const [t,d]=MAP[k];$('#mapInfo').innerHTML=`<h3>${t}</h3><p>${d}</p>`}
+$$('.hot').forEach(h=>h.addEventListener('click',()=>showMap(h.dataset.k)));showMap('porto');
+
+/* ---------- PORTO ---------- */
+const PORTO=[
+ `<h3>Quem manda</h3><p>A cidade é governada por um conselho de príncipes mercadores. Cada um controla um ramo do comércio: um vende canoas, outro repelente, outro contrata guias e por aí vai. Eles disputam poder entre si o tempo todo, mas se unem rapidinho contra quem tenta furar o monopólio.</p><p>Fora da cidade, numa fortaleza perto do porto, fica uma guarnição do Punho Flamejante, a companhia mercenária de Baldur's Gate, que ajuda a manter a ordem e a proteger as rotas.</p>`,
+ `<h3>O que fazer</h3><ul><li><b>Mercados enormes</b> onde se acha de tudo, de frutas desconhecidas a ovos de dinossauro.</li><li><b>Corridas de dinossauro</b> pelas ruas, com apostas, torcida e acidentes.</li><li><b>Arenas, tavernas e templos</b> de muitas crenças.</li><li><b>Contratar um guia</b>: há vários na cidade, cada um com seu preço, sua experiência e seu jeito.</li><li><b>Ouvir boatos</b> de exploradores que voltaram (ou de quem diz que voltou).</li></ul>`,
+ `<h3>Quem você encontra</h3><p>Chultanos de todas as origens, mercadores do norte, marinheiros de toda parte, caçadores de tesouros, sacerdotes, mercenários e gente com passado complicado. Grandes organizações de Faerûn, como os Harpistas, a Ordem da Manopla, o Enclave Esmeralda, a Aliança dos Lordes e o Zhentarim, costumam ter olhos em Chult. Se seu personagem pertence a uma delas, conte ao mestre.</p>`,
+ `<h3>Etiqueta local</h3><ul><li>Os príncipes mercadores são poderosos: tratar mal um deles fecha portas na cidade inteira.</li><li>Dinossauros têm prioridade na rua. Sério.</li><li>Negociar preço é normal, e às vezes esperado.</li><li>Nem todo guia é honesto, e nem todo boato é verdade.</li></ul>`
+];
+$$('#portoTabs button').forEach(b=>b.onclick=()=>{$$('#portoTabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#portoBox').innerHTML=PORTO[b.dataset.t]});
+$('#portoBox').innerHTML=PORTO[0];
+
+/* ---------- DADOS DO CRIADOR ---------- */
+const SPECIES=[
+ {id:'humano',n:'Humano chultano',t:'chult',s:'Nativo da península',d:'Os chultanos são o povo humano da península. Um personagem daqui pode ter crescido em Porto Nyanzaru, numa aldeia da costa ou ter partido jovem para o norte e estar voltando. Conhece costumes e histórias que os forasteiros não conhecem.'},
+ {id:'tortle',n:'Tortle',t:'chult',s:'Viajante de casco',d:'Povo tartaruga que vive pelas costas e pântanos do sul. Muitos tortles passam a vida viajando para conhecer o mundo antes de assentar. Carregam a casa nas costas, o que é ótimo numa selva sem abrigo.'},
+ {id:'tabaxi',n:'Tabaxi',t:'chult',s:'Felino curioso',d:'Povo felino movido por curiosidade. Um tabaxi pode ter vindo de terras distantes atrás de histórias, objetos raros ou simplesmente para ver o que ninguém viu. Ágil, ótimo escalador.'},
+ {id:'aarakocra',n:'Aarakocra',t:'chult',s:'Asas sobre a selva',d:'Povo alado que gosta de picos e céu aberto. Ver a selva de cima é uma vantagem enorme numa expedição, mas lembre que a copa das árvores é fechada e nem sempre deixa voar.'},
+ {id:'lagarto',n:'Povo-lagarto',t:'chult',s:'Prático e frio',d:'Répteis de pensamento prático e costumes estranhos aos humanos. Nadam bem, aguentam a vida selvagem e veem o mundo de um jeito muito direto. Ótimo para quem gosta de interpretar alguém diferente.'},
+ {id:'firbolg',n:'Firbolg',t:'chult',s:'Guardião da floresta',d:'Gigantes gentis ligados à natureza. Um firbolg pode ter vindo para Chult para entender uma floresta muito mais selvagem que as do norte.'},
+ {id:'goliath',n:'Golias',t:'chult',s:'Filho das montanhas',d:'Grandes e competitivos, gostam de desafios físicos. As montanhas do interior de Chult são um bom motivo para um golias se interessar pela expedição.'},
+ {id:'meioelfo',n:'Elfo',t:'classic',s:'Longevo e atento',d:'Elfos do norte acham Chult barulhenta e viva demais, o que pode ser fascinante. Um elfo da floresta pode se sentir estranhamente em casa.'},
+ {id:'anao',n:'Anão',t:'classic',s:'Resistente',d:'Resistentes e teimosos, anões aguentam bem a marcha. O calor é outra história. Um anão pode vir atrás de pedras preciosas ou de ruínas de antigos artífices.'},
+ {id:'halfling',n:'Halfling',t:'classic',s:'Sortudo e leve',d:'Pequenos, sortudos e leves de carregar na canoa. Ótimos para quem quer um personagem otimista no meio do perigo.'},
+ {id:'gnomo',n:'Gnomo',t:'classic',s:'Inventor curioso',d:'Curiosos e inventivos. Um gnomo pode estar em Chult para estudar plantas, bichos ou mecanismos antigos.'},
+ {id:'draconato',n:'Draconato',t:'classic',s:'Orgulho e sopro',d:'Orgulhosos e imponentes. Em Chult, um draconato chama atenção, para o bem e para o mal.'},
+ {id:'orc',n:'Orc / Meio-orc',t:'classic',s:'Força e fôlego',d:'Fortes e resistentes, aguentam a dureza da viagem. Bons para quem quer carregar o grupo nas costas, às vezes literalmente.'},
+ {id:'tiefling',n:'Tiefling',t:'classic',s:'Marcado pelo infernal',d:'Em Porto Nyanzaru, cidade cheia de estrangeiros, um tiefling chama menos atenção do que no norte. Ótimo para personagens com passado que querem recomeçar longe.'},
+ {id:'outra',n:'Outra opção',t:'classic',s:'Livros oficiais',d:'Qualquer espécie de livro oficial serve. Se for algo incomum, converse com o mestre sobre como ela se encaixa.'}
+];
+const CLASSES=[
+ {id:'barbaro',n:'Bárbaro',s:'Fúria e resistência',d:'Não depende de armadura pesada, o que é ótimo no calor. Muitos pontos de vida para aguentar a selva. Um bárbaro chultano ou forasteiro das terras selvagens encaixa perfeitamente.'},
+ {id:'bardo',n:'Bardo',s:'Lábia e versatilidade',d:'Brilha em Porto Nyanzaru, nas negociações e para levantar o moral. Magias de cura e utilidade ajudam muito na trilha. Histórias e lendas antigas são seu território.'},
+ {id:'bruxo',n:'Bruxo',s:'Pacto e mistério',d:'Seu patrono pode ter interesse em algo de Chult, um ótimo gancho para conversar com o mestre. Recupera magias em descanso curto, útil em viagens longas.'},
+ {id:'clerigo',n:'Clérigo',s:'Fé e cura',d:'Cura e proteção valem muito numa campanha perigosa. Pense na sua divindade e por que ela mandaria você para tão longe. Domínios ligados à natureza, à luz ou à vida combinam bem.'},
+ {id:'druida',n:'Druida',s:'A selva como aliada',d:'Talvez a classe mais em casa em Chult. Magias que criam ou purificam comida e água aliviam muito a logística, e a selva é cheia de criaturas para conhecer.'},
+ {id:'feiticeiro',n:'Feiticeiro',s:'Magia no sangue',d:'Poder bruto e carisma. Uma origem ligada a dragões, tempestades ou magia selvagem rende boas histórias numa terra tão antiga.'},
+ {id:'guardiao',n:'Guardião (Patrulheiro)',s:'Rastreador da selva',d:'Feito para expedições: rastreia, navega, caça e protege o grupo na trilha. Excelente batedor. Conversar com o mestre sobre o terreno e os inimigos do seu personagem vale a pena.'},
+ {id:'guerreiro',n:'Guerreiro',s:'Arma e técnica',d:'Sólido e confiável. Se quiser armadura pesada, saiba que ela pesa no calor; um guerreiro com armadura leve e destreza também funciona muito bem aqui.'},
+ {id:'ladino',n:'Ladino',s:'Furtividade e perícia',d:'Lugares antigos têm fechaduras, passagens e mecanismos. Um ladino atento e bom em perícias será muito requisitado, na selva e na cidade.'},
+ {id:'mago',n:'Mago',s:'Estudo e rituais',d:'Rituais são úteis numa expedição, e conhecimento sobre história e magia antiga pode fazer diferença. Proteja-se bem: a selva não respeita quem fica atrás.'},
+ {id:'monge',n:'Monge',s:'Corpo como arma',d:'Rápido, sem armadura e ágil em terreno difícil. Combina com uma selva cheia de raízes, rios e escaladas.'},
+ {id:'paladino',n:'Paladino',s:'Juramento e escudo',d:'Protetor do grupo e excelente contra mortos-vivos. Atenção à armadura pesada no calor. Um juramento forte dá motivo para seguir em frente quando tudo dá errado.'},
+ {id:'artifice',n:'Artífice',s:'Engenhoca e magia',d:'Permitido como conteúdo oficial de 2014. Útil para resolver problemas práticos, consertar equipamento e lidar com mecanismos estranhos.'}
+];
+const BGS=[
+ {id:'antropologo',n:'Antropólogo',s:'Estuda os povos',d:'Você quer entender as culturas de Chult, as vivas e as que sumiram. Seu personagem anota tudo, pergunta demais e vê valor onde outros só veem pedras.'},
+ {id:'arqueologo',n:'Arqueólogo',s:'Caça ruínas',d:'Você estuda civilizações antigas pelo que elas deixaram para trás. Chult é o sonho de qualquer arqueólogo. Talvez você tenha um diário, um mapa ou uma peça que trouxe você até aqui.'},
+ {id:'sabio',n:'Sábio / Acadêmico',s:'Conhecimento',d:'Uma pergunta sem resposta incomoda você há anos, e a resposta pode estar em Chult. Uma biblioteca, um mentor ou uma universidade podem estar financiando a viagem.'},
+ {id:'acolito',n:'Acólito',s:'Missão de fé',d:'Seu templo tem interesse em Chult: missionários desaparecidos, relíquias, um presságio. Você foi enviado, ou se ofereceu.'},
+ {id:'faccao',n:'Agente de facção',s:'Ordens de cima',d:'Sua organização quer olhos na expedição. Decida com o mestre qual facção e qual a sua ordem oficial. Pode haver uma não oficial também.'},
+ {id:'forasteiro',n:'Forasteiro / Andarilho',s:'Vive na natureza',d:'Você cresceu longe de cidades, talvez na própria Chult. Sabe se virar no mato, achar comida e ler o tempo.'},
+ {id:'guia',n:'Guia',s:'Conhece a trilha',d:'Você já levou gente por lugares perigosos. Talvez nunca tão longe quanto agora. Ótimo para personagens nativos ou veteranos de expedições.'},
+ {id:'marinheiro',n:'Marinheiro',s:'Do mar ao rio',d:'Você chegou a Chult de navio e conhece barcos melhor que ninguém. Canoas, correntezas e mapas de costa são com você.'},
+ {id:'soldado',n:'Soldado / Mercenário',s:'Contrato pago',d:'Você serviu numa companhia, talvez no Punho Flamejante de Baldur\'s Gate, que tem presença em Chult. Lutar é seu trabalho, e expedição paga bem.'},
+ {id:'criminoso',n:'Criminoso / Charlatão',s:'Passado sujo',d:'Algo deu errado no norte e sumir num lugar remoto pareceu uma boa ideia. Ou alguém lhe falou de tesouros que ninguém vigia.'},
+ {id:'nobre',n:'Nobre / Herdeiro',s:'Nome e fortuna',d:'Sua família investe em comércio com Chult, ou deixou uma herança perdida lá. Você paga bem, mas também atrai atenção.'},
+ {id:'artista',n:'Artista',s:'Histórias para contar',d:'Uma expedição a Chult é a melhor história que você poderia contar. Você vai voltar famoso, ou pelo menos com material para canções.'},
+ {id:'mercador',n:'Mercador',s:'Negócios',d:'Você veio comprar barato e vender caro, ou abrir uma rota nova. Os príncipes mercadores de Porto Nyanzaru vão notar você.'},
+ {id:'outro',n:'Outro',s:'Livros oficiais',d:'Qualquer antecedente oficial serve. Pense numa razão forte para estar na Costa da Espada aceitando um trabalho fora do comum.'}
+];
+const ROLES=[
+ {id:'navegador',n:'🧭 Navegador',s:'Não deixa o grupo se perder',d:'Lê mapas, o sol e as estrelas. Sabedoria (Sobrevivência) e ferramentas de navegador ou de cartógrafo ajudam muito.'},
+ {id:'batedor',n:'👁️ Batedor',s:'Vê o perigo primeiro',d:'Vai à frente, em silêncio. Furtividade e Percepção altas, e um jeito de voltar correndo.'},
+ {id:'cacador',n:'🏹 Caçador',s:'Comida e água',d:'Encontra o que comer e onde beber. Sobrevivência e Natureza, ou magias de criar e purificar comida e água.'},
+ {id:'curandeiro',n:'🩹 Curandeiro',s:'Mantém todos de pé',d:'Cura feridas e doenças. Magia de cura, Medicina e um kit de herbalismo ou de primeiros socorros.'},
+ {id:'escudo',n:'🛡️ Escudo',s:'Segura a linha',d:'Aguenta pancada e protege os mais frágeis. Muitos pontos de vida e boa CA (de preferência sem morrer de calor).'},
+ {id:'erudito',n:'📜 Erudito',s:'Decifra o antigo',d:'Sabe história, religião, línguas e magia. Essencial diante de inscrições, símbolos e coisas que não fazem sentido.'},
+ {id:'negociador',n:'🗣️ Negociador',s:'Fala pelo grupo',d:'Pechincha, convence, faz amigos e evita brigas desnecessárias. Carisma e Intuição.'},
+ {id:'quebracabeca',n:'🔧 Especialista',s:'Fechaduras e mecanismos',d:'Abre o que está fechado e desarma o que está armado. Ferramentas de ladrão e olho atento.'}
+];
+const IDEAS={why:['Um mapa rasgado que pertencia ao meu avô termina em Chult.','Devo muito dinheiro à pessoa errada; o contrato paga a dívida.','Meu mentor partiu para a selva há anos e nunca voltou.','Quero ver com meus olhos as criaturas dos livros que lia quando criança.','Prometi a alguém que traria de volta uma relíquia de família.','Fiz um juramento de proteger quem me contratou, aconteça o que acontecer.','Ouvi falar de ruínas que nenhum estudioso visitou e não consigo dormir.'],
+ bond:['Uma irmã mais nova que me espera em Baldur\'s Gate.','O templo onde cresci.','Um velho companheiro de armas que me salvou a vida.','Minha companhia de teatro.','Um amor que não sabe que parti.','A taverna onde trabalhei por anos.'],
+ fear:['Água funda e escura.','Ficar sozinho no escuro.','Insetos. Todos eles.','Ser esquecido.','Falhar com quem confia em mim.','Lugares fechados e apertados.','Mortos que se levantam.']};
+
+/* ---------- ESTADO ---------- */
+const KEY='chult-guia-v1';
+let st=JSON.parse(localStorage.getItem(KEY)||'{}');
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(st));renderSheet();renderRoles()};
+
+function buildChoices(el,list,key,filter){
+  const box=$(el);box.innerHTML='';
+  list.filter(x=>!filter||filter==='all'||x.t===filter).forEach(x=>{
+    const b=document.createElement('button');b.className='choice'+(st[key]===x.id?' on':'');
+    b.innerHTML=`<b>${x.n}</b><small>${x.s}</small>`;
+    b.onclick=()=>{st[key]=x.id;save();buildChoices(el,list,key,filter);showDetail(el,list,key)};
+    box.appendChild(b);
+  });
+  showDetail(el,list,key);
+}
+function showDetail(el,list,key){
+  const d=$(el+'D'),x=list.find(i=>i.id===st[key]);
+  if(!x){d.classList.remove('show');return}
+  d.innerHTML=`<h3>${x.n}</h3><p style="margin:0">${x.d}</p>`;d.classList.add('show');
+}
+buildChoices('#species',SPECIES,'sp','all');
+buildChoices('#classes',CLASSES,'cl');
+buildChoices('#bgs',BGS,'bg');
+buildChoices('#roleC',ROLES,'role');
+$$('#spFilter button').forEach(b=>b.onclick=()=>{$$('#spFilter button').forEach(x=>x.classList.remove('on'));b.classList.add('on');buildChoices('#species',SPECIES,'sp',b.dataset.f)});
+
+const fields={fName:'name',fWhy:'why',fBond:'bond',fFear:'fear'};
+Object.entries(fields).forEach(([id,k])=>{const e=$('#'+id);e.value=st[k]||'';e.addEventListener('input',()=>{st[k]=e.value;save()})});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+$('#rollBtn').onclick=()=>{['why','bond','fear'].forEach(k=>{st[k]=pick(IDEAS[k])});$('#fWhy').value=st.why;$('#fBond').value=st.bond;$('#fFear').value=st.fear;save()};
+
+const nm=(l,id)=>(l.find(x=>x.id===id)||{}).n;
+const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function renderSheet(){
+  const sp=nm(SPECIES,st.sp),cl=nm(CLASSES,st.cl),bg=nm(BGS,st.bg),ro=nm(ROLES,st.role);
+  const missing=[!sp&&'espécie',!cl&&'classe',!bg&&'antecedente',!ro&&'papel'].filter(Boolean);
+  $('#sheet').innerHTML=`<h3>${esc(st.name)||'Personagem sem nome'}</h3>
+   <div class="row">${[sp,cl,bg,ro].filter(Boolean).map(t=>`<span class="tag">${t}</span>`).join('')}<span class="tag">Nível 2</span></div>
+   ${missing.length?`<p class="muted">Ainda falta escolher: ${missing.join(', ')}.</p>`:''}
+   <ul>
+    <li><b>Por que vou:</b> ${esc(st.why)||'<span class="muted">…</span>'}</li>
+    <li><b>O que deixei para trás:</b> ${esc(st.bond)||'<span class="muted">…</span>'}</li>
+    <li><b>Meu medo:</b> ${esc(st.fear)||'<span class="muted">…</span>'}</li>
+   </ul>
+   <p class="muted" style="margin:0">Lembrete: subclasse para o nível 3, ficha no DiceCloud, token para o Owlbear e uma ideia de personagem reserva.</p>`;
+}
+function sheetText(){
+  return [`Personagem: ${st.name||'(sem nome)'}`,`Espécie: ${nm(SPECIES,st.sp)||'-'}`,`Classe: ${nm(CLASSES,st.cl)||'-'}`,`Antecedente: ${nm(BGS,st.bg)||'-'}`,`Papel na expedição: ${(nm(ROLES,st.role)||'-').replace(/^\S+\s/,'')}`,`Por que vou: ${st.why||'-'}`,`O que deixei para trás: ${st.bond||'-'}`,`Meu medo: ${st.fear||'-'}`].join('\n');
+}
+$('#copyBtn').onclick=async()=>{const b=$('#copyBtn');try{await navigator.clipboard.writeText(sheetText());b.textContent='Copiado! ✔'}catch(e){prompt('Copie o texto:',sheetText())}setTimeout(()=>b.textContent='Copiar resumo para o mestre',1800)};
+$('#resetBtn').onclick=()=>{st={};Object.keys(fields).forEach(id=>$('#'+id).value='');save();buildChoices('#species',SPECIES,'sp','all');buildChoices('#classes',CLASSES,'cl');buildChoices('#bgs',BGS,'bg');buildChoices('#roleC',ROLES,'role')};
+
+/* ---------- PAPÉIS DO GRUPO ---------- */
+function renderRoles(){
+  $('#rolesGrid').innerHTML=ROLES.map(r=>`<div class="role"><h3 style="margin:0">${r.n}</h3><p style="margin:.3rem 0;font-size:.92rem">${r.d}</p><div class="who">${st.role===r.id?'✔ '+(esc(st.name)||'Você')+' cobre este papel':''}</div></div>`).join('');
+}
+
+/* ---------- KIT ---------- */
+const KIT=[
+ ['Repelente de insetos (pomada)',1,'Protege de mosquitos e afins por um dia inteiro.'],
+ ['Incenso repelente',0.1,'Queima a noite toda no acampamento.'],
+ ['Coletor de água da chuva',1,'Água limpa sem precisar ferver.'],
+ ['Cantis extras',0.4,'Por pessoa, beba muito: no calor, a sede cansa.'],
+ ['Roupas leves de viagem',2,'Nada de lã ou couro grosso.'],
+ ['Rede de dormir',1,'Longe do chão, longe das cobras.'],
+ ['Canoa (para o grupo)',50,'Rios são as estradas de Chult.'],
+ ['Kit de herbalismo',5,'Remédios e antídotos com plantas locais.'],
+ ['Kit de primeiros socorros',5,'Estabiliza aliados caídos.'],
+ ['Ferramentas de cartógrafo',15,'Desenhar o mapa conforme o grupo avança.'],
+ ['Corda de cânhamo (15 m)',1,'Rios, ravinas, árvores, sempre útil.'],
+ ['Facão (espada curta) ou machadinha',5,'Abrir caminho no mato.'],
+ ['Rações (10 dias)',5,'Comida segura enquanto a caça não aparece.'],
+ ['Tocha e pederneira',0.1,'Fogo para ferver água e espantar bichos.'],
+ ['Pé de cabra',2,'Pedras pesadas, portas emperradas.'],
+ ['Vara de 3 metros',0.05,'Para cutucar o que você não quer tocar.']
+];
+const kitSel=new Set(st.kit||[]);
+$('#kitList').innerHTML=KIT.map((k,i)=>`<label><input type="checkbox" data-i="${i}" ${kitSel.has(i)?'checked':''}><span><b>${k[0]}</b> · ${k[1]>=1?k[1]+' PO':k[1]>=0.1?Math.round(k[1]*10)+' PP':Math.round(k[1]*100)+' PC'}<small>${k[2]}</small></span></label>`).join('');
+function kitTotal(){let t=0;kitSel.forEach(i=>t+=KIT[i][1]);$('#kitTotal').textContent=`Total: ${t.toFixed(t%1?1:0).replace('.',',')} PO`}
+$$('#kitList input').forEach(c=>c.onchange=()=>{const i=+c.dataset.i;c.checked?kitSel.add(i):kitSel.delete(i);st.kit=[...kitSel];save();kitTotal()});
+kitTotal();renderSheet();renderRoles();
+
+/* ---------- SCROLL ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');if(e.target.id==='tom')$$('#tom .bar i').forEach(i=>i.style.width=i.dataset.w+'%')}}),{threshold:.15});
+$$('.reveal').forEach(e=>io.observe(e));
+const secs=$$('header[id],section[id]'),links=$$('nav a');
+addEventListener('scroll',()=>{let cur='inicio';secs.forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur))},{passive:true});
+
+/* ---------- CHUVA ---------- */
+const cv=$('#rain'),cx=cv.getContext('2d');let drops=[],raining=false,raf;
+function size(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;drops=Array.from({length:Math.floor(cv.width/4)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,l:10+Math.random()*18,v:8+Math.random()*8}))}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);cx.strokeStyle='rgba(200,230,255,.35)';cx.lineWidth=1;cx.beginPath();drops.forEach(d=>{cx.moveTo(d.x,d.y);cx.lineTo(d.x-2,d.y+d.l);d.y+=d.v;d.x-=0.6;if(d.y>cv.height){d.y=-20;d.x=Math.random()*cv.width}});cx.stroke();raf=requestAnimationFrame(tick)}
+$('#rainBtn').onclick=()=>{raining=!raining;$('#rainBtn').setAttribute('aria-pressed',raining);cv.classList.toggle('on',raining);if(raining){size();tick()}else{cancelAnimationFrame(raf)}};
+addEventListener('resize',()=>raining&&size());
+</script>
+</body>
+</html>
